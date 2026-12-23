@@ -23,7 +23,7 @@ function tick(){
   if(simgs.length){var b=stack.getBoundingClientRect();var t=clamp((vh*0.9-b.top)/(vh*1.1));var front=Math.min(simgs.length-1,Math.floor(t*simgs.length));
     simgs.forEach(function(im,i){var d=i-front;var tl=tilts[i%tilts.length];
       if(d<0){im.style.opacity=0;im.style.transform='translate(-8%,-30%) rotate(-12deg)';im.style.zIndex=0;}
-      else{im.style.opacity=1;im.style.zIndex=10-d;im.style.transform='translate('+(d*tl[1]*.4)+'px,'+(d*tl[2])+'px) rotate('+(d===0?tl[0]*.4:tl[0])+'deg)';}});}
+      else{im.style.opacity=1;im.style.zIndex=10-d;im.style.transform='translate('+(d*tl[1]*.4)+'px,'+(d*tl[2])+'px) rotate('+(d===0?0:tl[0])+'deg)';}});}
   if(pc){var b=pb.getBoundingClientRect();var t=rm?1:clamp(-b.top/(b.height-vh));
     var w=50+50*clamp(t*1.6);pc.style.setProperty('--w',w+'%');pc.style.setProperty('--h',(52+33*clamp(t*1.6))+'vh');
     pc.style.borderRadius=(22-12*clamp(t*1.6))+'px';pc.style.setProperty('--o',clamp((t-0.35)*2.5));}
